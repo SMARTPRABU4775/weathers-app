@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <center>
+    <title>Weather App</title>
+    </center>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .weather-card { border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 8px; }
+        .delete-btn { color: red; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <center>
+    <h1>Weather App</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <button type="submit">Add Weather</button>
+    </form>
+    </center>
+    <center>
+    <h2>Saved Weather Conditions</h2>
+    </center>
+    {% for weather in weathers %}
+        <div class="weather-card">
+            <h3>{{ weather.city_name }}</h3>
+            <p>Temperature: {{ weather.temperature }} °C</p>
+            <p>Description: {{ weather.description }}</p>
+            <a class="delete-btn" href="{% url 'delete_weather' weather.id %}">Delete</a>
+        </div>
+    {% empty %}
+        <p>No weather data available.</p>
+    {% endfor %}
+</body>
+</html>
